@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroOS // Frutiger Aero Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --aqua-1: #00b4db;
+      --aqua-2: #0083b0;
+      --lime-1: #84cc16;
+      --lime-2: #22c55e;
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      color: #0b2942;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(163, 230, 53, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 75% 88%, rgba(34, 197, 94, 0.35) 0%, transparent 48%),
+        linear-gradient(135deg, #c9f2ff 0%, #8ad8f7 38%, #63c7ea 72%, #b5f0c7 100%);
+      overflow-x: hidden;
+    }
+
+    /* Animated subtle aurora & caustic layer */
+    .aurora-layer {
+      position: fixed;
+      inset: -15%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+      filter: blur(24px);
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50% { transform: translate3d(2%, 2%, 0) scale(1.04); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.01); }
+    }
+
+    /* Floating translucent Frutiger Aero bubbles */
+    .bubble {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 28%, rgba(125, 211, 252, 0.14) 68%, rgba(255, 255, 255, 0.55) 100%);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 12px rgba(14, 165, 233, 0.25),
+        0 10px 24px rgba(2, 132, 199, 0.14);
+      animation: floatBubble linear infinite;
+    }
+
+    @keyframes floatBubble {
+      0% { transform: translateY(105vh) translateX(0) scale(0.92); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(-20vh) translateX(28px) scale(1.06); opacity: 0; }
+    }
+
+    /* Frosted glass panels with specular top highlight */
+    .aero-glass {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 100%);
+      backdrop-filter: blur(18px) saturate(1.45);
+      -webkit-backdrop-filter: blur(18px) saturate(1.45);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 16px 36px -10px rgba(3, 105, 161, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .aero-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 46%;
+      border-radius: inherit;
+      border-bottom-left-radius: 50% 18%;
+      border-bottom-right-radius: 50% 18%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.04) 100%);
+      pointer-events: none;
+    }
+
+    /* Glossy aqua / lime orb buttons */
+    .gloss-aqua {
+      background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 48%, #0284c7 52%, #0369a1 100%);
+      box-shadow:
+        0 8px 18px -4px rgba(2, 132, 199, 0.55),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 4px rgba(12, 74, 110, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(7, 89, 133, 0.65);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .gloss-aqua:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .gloss-aqua:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .gloss-lime {
+      background: linear-gradient(180deg, #bef264 0%, #84cc16 48%, #22c55e 52%, #15803d 100%);
+      box-shadow:
+        0 8px 18px -4px rgba(22, 163, 74, 0.48),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 4px rgba(20, 83, 45, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(20, 83, 45, 0.65);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .gloss-lime:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* Sidebar active pill */
+    .nav-pill-active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(186, 230, 253, 0.94) 52%, rgba(125, 211, 252, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow:
+        0 8px 20px -6px rgba(2, 132, 199, 0.5),
+        inset 0 1.5px 0 #ffffff;
+      color: #075985;
+    }
+
+    /* Guarantee docked sidebar visibility on desktop & prevent clipping inside preview panes */
+    .aero-shell {
+      display: flex;
+      min-height: 100vh;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .aero-sidebar {
+      width: 18rem;
+      flex: 0 0 18rem;
+      position: sticky;
+      top: 1.25rem;
+      height: calc(100vh - 2.5rem);
+      z-index: 30;
+    }
+
+    @media (max-width: 900px) {
+      .aero-sidebar {
+        position: fixed;
+        top: 4.5rem;
+        left: 0.75rem;
+        height: calc(100vh - 5.25rem);
+        width: min(18rem, calc(100vw - 1.5rem));
+        flex-basis: auto;
+        z-index: 50;
+        transform: translateX(-120%);
+        transition: transform 0.25s ease;
+      }
+
+      .aero-sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .aero-mobile-bar {
+        display: flex !important;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .aero-mobile-bar {
+        display: none !important;
+      }
+
+      #mobile-backdrop {
+        display: none !important;
+      }
+    }
+
+    /* Visualizer bar */
+    .viz-bar {
+      transition: height 0.12s ease;
+      background: linear-gradient(180deg, #bef264 0%, #22c55e 45%, #0ea5e9 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(14, 165, 233, 0.45);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    .tab-panel {
+      animation: panelFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Seasonal Theme: Halloween ---------- */
+    body.theme-halloween {
+      color: #f3e8ff;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(249, 115, 22, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(126, 34, 206, 0.42) 0%, transparent 48%),
+        linear-gradient(135deg, #0f071c 0%, #1d1035 45%, #2b1224 100%);
+    }
+
+    body.theme-halloween .aero-glass {
+      background: linear-gradient(180deg, rgba(35, 22, 54, 0.82) 0%, rgba(20, 11, 34, 0.72) 100%);
+      border-color: rgba(249, 115, 22, 0.35);
+      color: #f3e8ff;
+    }
+
+    body.theme-halloween .text-sky-950,
+    body.theme-halloween .text-sky-900,
+    body.theme-halloween .text-sky-900\/85,
+    body.theme-halloween .text-sky-900\/80,
+    body.theme-halloween .text-sky-900\/75 {
+      color: #f3e8ff !important;
+    }
+
+    body.theme-halloween .text-sky-800,
+    body.theme-halloween .text-sky-800\/80,
+    body.theme-halloween .text-sky-700,
+    body.theme-halloween .text-sky-700\/85 {
+      color: #fdba74 !important;
+    }
+
+    body.theme-halloween .bubble {
+      opacity: 0.22;
+    }
+
+    .halloween-web {
+      position: fixed;
+      width: 190px;
+      height: 190px;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    body.theme-halloween .halloween-web {
+      opacity: 0.72;
+    }
+
+    /* ---------- Seasonal Theme: Christmas ---------- */
+    body.theme-christmas {
+      color: #0b2942;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(239, 68, 68, 0.34) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.55) 0%, transparent 50%),
+        linear-gradient(135deg, #dcfce7 0%, #fee2e2 48%, #e0f2fe 100%);
+    }
+
+    body.theme-christmas .aero-glass {
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 16px 36px -10px rgba(185, 28, 28, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 3px rgba(14, 165, 233, 0.35);
+      pointer-events: none;
+      z-index: 26;
+      user-select: none;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.95; }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(108vh) translateX(32px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-300/60 selection:text-sky-950">
+  <!-- Water-caustic & aurora SVG backdrop -->
+  <svg class="aurora-layer w-[130vw] h-[130vh]" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="causticGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7" />
+        <stop offset="50%" stop-color="#a3e635" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.65" />
+      </linearGradient>
+      <linearGradient id="causticGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+        <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#4ade80" stop-opacity="0.5" />
+      </linearGradient>
+    </defs>
+    <path d="M-80 260 C220 90, 520 460, 860 220 C1140 20, 1320 340, 1540 180 L1540 920 L-80 920 Z" fill="url(#causticGrad1)" />
+    <path d="M-60 540 C260 360, 610 710, 990 480 C1230 330, 1370 620, 1560 510 L1560 950 L-60 950 Z" fill="url(#causticGrad2)" />
+    <ellipse cx="340" cy="180" rx="280" ry="95" fill="#ffffff" fill-opacity="0.32" transform="rotate(-12 340 180)" />
+    <ellipse cx="1110" cy="670" rx="340" ry="110" fill="#bef264" fill-opacity="0.28" transform="rotate(14 1110 670)" />
+  </svg>
+
+  <!-- Floating bubbles container -->
+  <div id="bubbles-layer" aria-hidden="true"></div>
+
+  <!-- Seasonal Overlays (Halloween spider webs & Christmas snowflakes) -->
+  <svg class="halloween-web top-0 left-0" viewBox="0 0 180 180" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" aria-hidden="true">
+    <path d="M0 0 L170 28 M0 0 L145 86 M0 0 L98 138 M0 0 L34 168" />
+    <path d="M38 6 Q32 22 22 30 Q14 38 8 40" />
+    <path d="M76 12 Q64 42 44 58 Q28 72 16 78" />
+    <path d="M116 19 Q98 64 68 88 Q42 108 24 118" />
+    <path d="M156 26 Q132 84 92 118 Q58 144 32 158" />
+  </svg>
+  <svg class="halloween-web top-0 right-0 -scale-x-100" viewBox="0 0 180 180" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" aria-hidden="true">
+    <path d="M0 0 L170 28 M0 0 L145 86 M0 0 L98 138 M0 0 L34 168" />
+    <path d="M38 6 Q32 22 22 30 Q14 38 8 40" />
+    <path d="M76 12 Q64 42 44 58 Q28 72 16 78" />
+    <path d="M116 19 Q98 64 68 88 Q42 108 24 118" />
+    <path d="M156 26 Q132 84 92 118 Q58 144 32 158" />
+  </svg>
+  <div id="snow-layer" class="hidden" aria-hidden="true"></div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="aero-glass rounded-2xl px-4 py-2.5 flex items-center gap-2.5 text-sm font-semibold text-sky-950">
+      <span class="w-2.5 h-2.5 rounded-full bg-lime-500 shadow-[0_0_10px_#84cc16]"></span>
+      <span id="toast-text">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Mobile top bar -->
+  <header class="aero-mobile-bar sticky top-0 z-40 px-4 py-3 items-center justify-between aero-glass rounded-b-3xl mx-2 mt-1">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl gloss-aqua flex items-center justify-center">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3C7.5 8.5 5 12 5 15.5a7 7 0 0 0 14 0C19 12 16.5 8.5 12 3z" />
+        </svg>
+      </div>
+      <div>
+        <div class="text-sm font-extrabold tracking-tight text-sky-950">AeroOS</div>
+        <div class="text-[11px] font-medium text-sky-700/80">Frutiger Edition v2.7</div>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar" class="gloss-aqua rounded-2xl px-3 py-2.5 flex items-center gap-1.5 text-xs font-bold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <span>Tabs</span>
+    </button>
+  </header>
+
+  <!-- Mobile backdrop -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-40 bg-sky-950/30 backdrop-blur-sm hidden"></div>
+
+  <!-- App Shell -->
+  <div class="aero-shell relative z-10 max-w-[1440px] mx-auto px-3 sm:px-5 py-4 lg:py-6">
+    <!-- Docked Left Sidebar -->
+    <aside id="sidebar" aria-label="Sidebar Tabs" class="aero-sidebar aero-glass rounded-[30px] p-4 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <!-- Brand Orb -->
+        <div class="flex items-center gap-3.5 px-2 py-2 mb-5">
+          <div class="relative w-12 h-12 rounded-2xl gloss-aqua flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3C7.5 8.5 5 12 5 15.5a7 7 0 0 0 14 0C19 12 16.5 8.5 12 3z" />
+              <circle cx="9.5" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-lime-400 border-2 border-white shadow"></span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base font-extrabold tracking-tight text-sky-950 leading-tight">HILLO:D</h1>
+            <p class="text-xs font-medium text-sky-700/85 truncate">Aqua &amp; Lime Build 2007</p>
+          </div>
+        </div>
+
+        <!-- 4 Tabs Navigation -->
+        <nav aria-label="Primary Tabs" role="tablist" class="space-y-2">
+          <button data-tab="home" role="tab" aria-selected="true" type="button" class="nav-btn nav-pill-active w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-left font-bold text-sm transition-all focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <span class="w-8 h-8 rounded-xl gloss-aqua flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+              </svg>
+            </span>
+            <span class="flex-1">Tab 1: Home</span>
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/85 text-sky-900 border border-white">Live</span>
+          </button>
+
+          <button data-tab="projects" role="tab" aria-selected="false" type="button" class="nav-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-left font-semibold text-sm text-sky-950 bg-white/40 border border-white/60 hover:bg-white/75 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <span class="w-8 h-8 rounded-xl bg-white/90 border border-white text-sky-800 flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <span class="flex-1">Tab 2: Projects</span>
+            <span id="project-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-900/10 text-sky-950">0</span>
+          </button>
+
+          <button data-tab="forums" role="tab" aria-selected="false" type="button" class="nav-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-left font-semibold text-sm text-sky-950 bg-white/40 border border-white/60 hover:bg-white/75 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <span class="w-8 h-8 rounded-xl bg-white/90 border border-white text-sky-800 flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+            <span class="flex-1">Tab 3: Forums</span>
+            <span id="forum-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-lime-500/25 text-emerald-950">0</span>
+          </button>
+
+          <button data-tab="socials" role="tab" aria-selected="false" type="button" class="nav-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-left font-semibold text-sm text-sky-950 bg-white/40 border border-white/60 hover:bg-white/75 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <span class="w-8 h-8 rounded-xl bg-white/90 border border-white text-sky-800 flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+              </svg>
+            </span>
+            <span class="flex-1">Tab 4: Socials</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar System Footer -->
+      <div class="space-y-3 pt-4 border-t border-white/60">
+        <div class="rounded-2xl bg-white/55 border border-white/80 p-3">
+          <div class="flex items-center justify-between text-xs font-bold text-sky-900 mb-1.5">
+            <span>Cloud Sync</span>
+            <span id="cloud-status" class="flex items-center gap-1.5 text-amber-700">
+              <span id="cloud-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="cloud-label">Connecting</span>
+            </span>
+          </div>
+          <div class="h-2 rounded-full bg-sky-950/10 overflow-hidden p-0.5">
+            <div class="h-full w-[88%] rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-lime-400"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between px-1 text-[11px] font-semibold text-sky-800/80">
+          <span id="clock-readout">--:--</span>
+          <span id="season-status">AeroOS • Ready</span>
+        </div>
+        <button id="season-toggle-btn" type="button" class="w-full rounded-xl bg-white/60 border border-white/80 px-3 py-1.5 text-[11px] font-bold text-sky-900 hover:bg-white/85 transition">
+          Theme: Auto (Date)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 space-y-5">
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="tab-home" class="tab-panel space-y-5">
+        <!-- Hero Glass Card -->
+        <div class="aero-glass rounded-[32px] p-6 sm:p-8 overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 border border-white text-xs font-bold text-sky-900 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-lime-500 animate-pulse"></span>
+                <span>Welcome to AeroOS • Clear Horizons Workspace</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-sky-950 leading-snug">
+                Weclome to my website were i host my projects and allow YOU yes you, to suggest any things you might want me to make or any things i should emprove, ether way, you can also download thy projects for yourslef and fuck around with them.
+              </h2>
+              <p class="text-sm sm:text-base text-sky-900/80 leading-relaxed">
+                eggsplore my projects =D
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="switchTab('projects')" class="gloss-aqua px-5 py-2.5 rounded-2xl text-sm font-bold">
+                  Browse Projects
+                </button>
+                <button type="button" onclick="switchTab('forums')" class="gloss-lime px-5 py-2.5 rounded-2xl text-sm font-bold">
+                  Join Forums
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Network Telemetry -->
+        <div class="aero-glass rounded-[28px] p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-sky-950">Network Telemetry</h3>
+            <span class="text-xs font-bold text-emerald-700">Live Status</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-white/65 border border-white p-3.5">
+              <div class="text-[11px] font-bold text-sky-700">Active Nodes</div>
+              <div class="text-2xl font-extrabold text-sky-950 mt-0.5">1,482</div>
+            </div>
+            <div class="rounded-2xl bg-white/65 border border-white p-3.5">
+              <div class="text-[11px] font-bold text-emerald-700">Builds Ready</div>
+              <div id="stat-projects" class="text-2xl font-extrabold text-sky-950 mt-0.5">0</div>
+            </div>
+            <div class="rounded-2xl bg-white/65 border border-white p-3.5">
+              <div class="text-[11px] font-bold text-sky-700">Threads</div>
+              <div id="stat-threads" class="text-2xl font-extrabold text-sky-950 mt-0.5">0</div>
+            </div>
+            <div class="rounded-2xl bg-white/65 border border-white p-3.5">
+              <div class="text-[11px] font-bold text-emerald-700">Uptime</div>
+              <div class="text-2xl font-extrabold text-sky-950 mt-0.5">99.9%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Frutiger Aero Showcase Cards -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg font-extrabold text-sky-950">Featured Showcase</h3>
+            <button type="button" onclick="switchTab('projects')" class="text-xs font-bold text-sky-800 hover:underline">View all projects →</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article class="aero-glass rounded-[26px] p-5 space-y-3">
+              <div class="h-32 rounded-2xl bg-gradient-to-br from-sky-400 via-cyan-300 to-lime-300 border border-white/80 relative overflow-hidden flex items-end p-4 shadow-inner">
+                <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/40 blur-[1px]"></div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/85 text-sky-900">Aurora Glass</span>
+              </div>
+              <h4 class="font-extrabold text-sky-950">Caustic Dock v4</h4>
+              <p class="text-xs text-sky-900/75 leading-relaxed">Refractive launcher tiles with springy magnification and dual-layer specular highlights.</p>
+            </article>
+
+            <article class="aero-glass rounded-[26px] p-5 space-y-3">
+              <div class="h-32 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-300 to-sky-400 border border-white/80 relative overflow-hidden flex items-end p-4 shadow-inner">
+                <div class="absolute top-3 left-6 w-12 h-12 rounded-full bg-white/45"></div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/85 text-emerald-900">Eco-Tech</span>
+              </div>
+              <h4 class="font-extrabold text-sky-950">Verdant Meter</h4>
+              <p class="text-xs text-sky-900/75 leading-relaxed">Real-time energy conservation gauges rendered with liquid lime gradients.</p>
+            </article>
+
+            <article class="aero-glass rounded-[26px] p-5 space-y-3">
+              <div class="h-32 rounded-2xl bg-gradient-to-br from-blue-500 via-sky-300 to-white border border-white/80 relative overflow-hidden flex items-end p-4 shadow-inner">
+                <div class="absolute -bottom-5 right-4 w-20 h-20 rounded-full bg-lime-300/50"></div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/85 text-sky-900">Media Player</span>
+              </div>
+              <h4 class="font-extrabold text-sky-950">AquaDeck Mini</h4>
+              <p class="text-xs text-sky-900/75 leading-relaxed">Compact orb transport controls built for floating over desktop wallpapers.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PROJECTS ==================== -->
+      <section id="tab-projects" class="tab-panel hidden space-y-5">
+        <div class="aero-glass rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-sky-950">Projects Gallery</h2>
+            <p class="text-sm text-sky-800/80">Create new builds, filter your gallery, or inspect project previews.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div id="project-filters" class="flex flex-wrap gap-2">
+              <button data-filter="All" type="button" class="filter-btn gloss-aqua px-3.5 py-1.5 rounded-full text-xs font-bold">All</button>
+              <button data-filter="UI Kit" type="button" class="filter-btn bg-white/70 border border-white text-sky-900 px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white">UI Kit</button>
+              <button data-filter="Audio" type="button" class="filter-btn bg-white/70 border border-white text-sky-900 px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white">Audio</button>
+              <button data-filter="Shaders" type="button" class="filter-btn bg-white/70 border border-white text-sky-900 px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white">Shaders</button>
+            </div>
+            <button id="open-create-project-btn" type="button" class="gloss-lime px-4 py-2 rounded-2xl text-sm font-bold flex items-center gap-1.5 shrink-0">
+              <span>+</span>
+              <span>Create New</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- ==================== TAB 3: FORUMS ==================== -->
+      <section id="tab-forums" class="tab-panel hidden space-y-5">
+        <div class="aero-glass rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-sky-950">Aero Community Forums</h2>
+            <p class="text-sm text-sky-800/80">Upvote threads, expand reply drawers, or publish a new post.</p>
+          </div>
+          <button id="toggle-composer-btn" type="button" class="gloss-lime px-4 py-2.5 rounded-2xl text-sm font-bold shrink-0">
+            + New Post
+          </button>
+        </div>
+
+        <!-- New Post Composer Form -->
+        <form id="forum-composer" class="aero-glass rounded-[28px] p-5 sm:p-6 space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-sky-950">Create New Thread</h3>
+            <button id="close-composer-btn" type="button" class="text-xs font-bold text-sky-700 hover:underline">Cancel</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="post-title" type="text" required placeholder="Thread title..." class="sm:col-span-2 rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            <input id="post-author" type="text" placeholder="Your name (optional)" class="rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            <select id="post-category" class="rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm font-semibold text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-400">
+              <option value="Design">Design</option>
+              <option value="Shaders">Shaders</option>
+              <option value="Audio">Audio</option>
+              <option value="Showcase">Showcase</option>
+            </select>
+          </div>
+          <textarea id="post-body" rows="3" required placeholder="Share your thoughts, tips, or project updates..." class="w-full rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400"></textarea>
+          <div class="flex justify-end">
+            <button type="submit" class="gloss-aqua px-5 py-2 rounded-2xl text-sm font-bold">Publish Thread</button>
+          </div>
+        </form>
+
+        <!-- Category Filter Pills -->
+        <div id="forum-category-pills" class="flex flex-wrap gap-2 px-1"></div>
+
+        <!-- Threads List -->
+        <div id="forums-list" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== TAB 4: SOCIALS ==================== -->
+      <section id="tab-socials" class="tab-panel hidden space-y-5">
+        <div class="aero-glass rounded-[28px] p-5 sm:p-6">
+          <h2 class="text-2xl font-extrabold text-sky-950">Aero Socials &amp; Guestbook</h2>
+          <p class="text-sm text-sky-800/80">Connect across the network or leave a glossy note in the guestbook.</p>
+        </div>
+
+        <div id="socials-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+
+        <div class="aero-glass rounded-[28px] p-5 sm:p-6 space-y-4">
+          <h3 class="text-lg font-extrabold text-sky-950">Sign the Guestbook</h3>
+          <form id="guestbook-form" class="flex flex-col sm:flex-row gap-3">
+            <input id="guest-name" type="text" required placeholder="Your handle..." class="sm:w-48 rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            <input id="guest-note" type="text" required placeholder="Leave a message..." class="flex-1 rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            <button type="submit" class="gloss-lime px-5 py-2.5 rounded-2xl text-sm font-bold shrink-0">Sign</button>
+          </form>
+          <div id="guestbook-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Project Preview Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sky-950/35 backdrop-blur-sm">
+    <div class="aero-glass rounded-[32px] max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-white/80 text-sky-900 border border-white mb-2"></span>
+          <h3 id="modal-title" class="text-2xl font-extrabold text-sky-950"></h3>
+        </div>
+        <button id="close-modal-btn" type="button" class="w-9 h-9 rounded-full bg-white/80 border border-white text-sky-900 font-bold flex items-center justify-center hover:bg-white">✕</button>
+      </div>
+      <div id="modal-banner" class="h-36 rounded-2xl border border-white/80 shadow-inner"></div>
+      <p id="modal-desc" class="text-sm text-sky-900/85 leading-relaxed"></p>
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-bold text-sky-900">
+          <span>Completion</span>
+          <span id="modal-progress-label">0%</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-sky-950/10 overflow-hidden p-0.5">
+          <div id="modal-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-lime-400"></div>
+        </div>
+      </div>
+      <div class="flex justify-end pt-2 gap-2">
+        <a id="modal-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden gloss-lime px-4 py-2 rounded-2xl text-sm font-bold">Download / Link</a>
+        <button id="modal-done-btn" type="button" class="gloss-aqua px-5 py-2 rounded-2xl text-sm font-bold">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New Project Modal -->
+  <div id="create-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sky-950/35 backdrop-blur-sm">
+    <!-- Step 1: Passcode Gate -->
+    <form id="passcode-gate-form" class="aero-glass rounded-[32px] max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-white/80 text-sky-900 border border-white mb-2">Locked</span>
+          <h3 class="text-2xl font-extrabold text-sky-950">Enter Passcode</h3>
+        </div>
+        <button id="close-gate-modal-btn" type="button" class="w-9 h-9 rounded-full bg-white/80 border border-white text-sky-900 font-bold flex items-center justify-center hover:bg-white">✕</button>
+      </div>
+      <p class="text-sm text-sky-800/80">Enter the 4-digit code to unlock project creation.</p>
+      <div>
+        <label for="gate-proj-code" class="block text-xs font-bold text-sky-900 mb-1">4-Digit Passcode</label>
+        <input id="gate-proj-code" type="password" maxlength="4" required autocomplete="off" placeholder="••••" class="w-full rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        <p id="gate-proj-code-error" class="hidden text-xs font-bold text-rose-600 mt-1">Incorrect passcode. Please try again.</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancel-gate-modal-btn" type="button" class="bg-white/75 border border-white text-sky-900 px-4 py-2 rounded-2xl text-sm font-bold hover:bg-white">Cancel</button>
+        <button type="submit" class="gloss-aqua px-5 py-2 rounded-2xl text-sm font-bold">Unlock</button>
+      </div>
+    </form>
+
+    <!-- Step 2: Create Project Form -->
+    <form id="create-project-form" class="aero-glass rounded-[32px] max-w-lg w-full p-6 space-y-4 hidden">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-white/80 text-sky-900 border border-white mb-2">New Build</span>
+          <h3 class="text-2xl font-extrabold text-sky-950">Create New Project</h3>
+        </div>
+        <button id="close-create-modal-btn" type="button" class="w-9 h-9 rounded-full bg-white/80 border border-white text-sky-900 font-bold flex items-center justify-center hover:bg-white">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="new-proj-title" class="block text-xs font-bold text-sky-900 mb-1">Project Title</label>
+          <input id="new-proj-title" type="text" required placeholder="e.g. AquaDock Launcher" class="w-full rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="new-proj-category" class="block text-xs font-bold text-sky-900 mb-1">Category</label>
+            <select id="new-proj-category" class="w-full rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm font-semibold text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-400">
+              <option value="UI Kit">UI Kit</option>
+              <option value="Audio">Audio</option>
+              <option value="Shaders">Shaders</option>
+            </select>
+          </div>
+          <div>
+            <label for="new-proj-badge" class="block text-xs font-bold text-sky-900 mb-1">Tag / Version</label>
+            <input id="new-proj-badge" type="text" placeholder="e.g. v1.0, Beta" class="w-full rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+        </div>
+        <div>
+          <label for="new-proj-desc" class="block text-xs font-bold text-sky-900 mb-1">Description</label>
+          <textarea id="new-proj-desc" rows="3" required placeholder="Describe what your project does..." class="w-full rounded-2xl bg-white/80 border border-white px-4 py-2.5 text-sm text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400"></textarea>
+        </div>
+        <div>
+          <label for="new-proj-file" class="block text-xs font-bold text-sky-900 mb-1">Project File (optional)</label>
+          <input id="new-proj-file" type="file" class="w-full rounded-2xl bg-white/80 border border-white px-3 py-2 text-xs text-sky-950 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-white hover:file:bg-sky-600 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          <p id="new-proj-file-info" class="hidden text-[11px] font-semibold text-sky-700 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancel-create-modal-btn" type="button" class="bg-white/75 border border-white text-sky-900 px-4 py-2 rounded-2xl text-sm font-bold hover:bg-white">Cancel</button>
+        <button type="submit" class="gloss-lime px-5 py-2 rounded-2xl text-sm font-bold">Add Project</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Firebase Firestore Online Cloud Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'aeroos-portal';
+    // On your own GitHub Pages site, replace the line below with your Firebase Web App config object:
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let db = null;
+    let currentUser = null;
+
+    const statusWrap = document.getElementById('cloud-status');
+    const dot = document.getElementById('cloud-dot');
+    const label = document.getElementById('cloud-label');
+
+    function setCloudStatus(text, dotCls, wrapCls) {
+      if (label) label.textContent = text;
+      if (dot) dot.className = `w-2 h-2 rounded-full ${dotCls}`;
+      if (statusWrap) statusWrap.className = `flex items-center gap-1.5 ${wrapCls}`;
+    }
+
+    window.cloudSaveDoc = async (colName, item) => {
+      if (!db || !currentUser || !item || !item.id) return false;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, String(item.id));
+        await setDoc(ref, item);
+        return true;
+      } catch (err) {
+        console.error(`Cloud save failed (${colName}):`, err);
+        if (typeof window.showToast === 'function') {
+          window.showToast('Cloud sync failed — saved locally');
+        }
+        return false;
+      }
+    };
+
+    async function initCloud() {
+      if (!firebaseConfig) {
+        setCloudStatus('Local Only', 'bg-slate-400', 'text-slate-600');
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        const auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        if (!currentUser) return;
+        setCloudStatus('Online', 'bg-emerald-500', 'text-emerald-700');
+
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'projects'),
+          (snap) => {
+            const items = snap.docs.map((d) => d.data());
+            items.sort((a, b) => (b.id || 0) - (a.id || 0));
+            if (window.onCloudProjects) window.onCloudProjects(items);
+          },
+          (err) => console.error('Projects sync error:', err)
+        );
+
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'threads'),
+          (snap) => {
+            const items = snap.docs.map((d) => d.data());
+            items.sort((a, b) => (b.id || 0) - (a.id || 0));
+            if (window.onCloudThreads) window.onCloudThreads(items);
+          },
+          (err) => console.error('Threads sync error:', err)
+        );
+
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'guestbook'),
+          (snap) => {
+            const items = snap.docs.map((d) => d.data());
+            items.sort((a, b) => (b.id || 0) - (a.id || 0));
+            if (window.onCloudGuestbook) window.onCloudGuestbook(items);
+          },
+          (err) => console.error('Guestbook sync error:', err)
+        );
+      } catch (err) {
+        console.error('Cloud init error:', err);
+        setCloudStatus('Offline', 'bg-rose-500', 'text-rose-700');
+      }
+    }
+
+    initCloud();
+  </script>
+
+  <script>
+    // ---------- State ----------
+    const PROJECTS_STORAGE_KEY = 'aeroos_projects_v1';
+    const PROJECTS_DB_NAME = 'aeroos_db_v1';
+    const PROJECTS_STORE_NAME = 'projects';
+    const THREADS_STORAGE_KEY = 'aeroos_threads_v1';
+    const GUESTBOOK_STORAGE_KEY = 'aeroos_guestbook_v1';
+
+    let projectsDBPromise = null;
+    function openProjectsDB() {
+      if (projectsDBPromise) return projectsDBPromise;
+      projectsDBPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(PROJECTS_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(PROJECTS_STORE_NAME)) {
+            db.createObjectStore(PROJECTS_STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return projectsDBPromise;
+    }
+
+    async function loadSavedProjects() {
+      // Load any legacy projects from localStorage for one-time migration
+      let legacy = [];
+      try {
+        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) legacy = parsed;
+        }
+      } catch (_) {}
+
+      try {
+        const db = await openProjectsDB();
+        const items = await new Promise((resolve, reject) => {
+          const tx = db.transaction(PROJECTS_STORE_NAME, 'readonly');
+          const req = tx.objectStore(PROJECTS_STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        if (items.length > 0) {
+          return items.sort((a, b) => (b.id || 0) - (a.id || 0));
+        }
+        if (legacy.length > 0) {
+          await saveProjectsToDB(legacy);
+          try { localStorage.removeItem(PROJECTS_STORAGE_KEY); } catch (_) {}
+          return legacy;
+        }
+        return [];
+      } catch (_) {
+        return legacy;
+      }
+    }
+
+    async function saveProjectsToDB(list) {
+      const db = await openProjectsDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PROJECTS_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(PROJECTS_STORE_NAME);
+        store.clear();
+        for (const item of list) {
+          store.put(item);
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function saveProjects() {
+      saveProjectsToDB(state.projects).catch((err) => {
+        console.error('Failed to save projects:', err);
+        showToast('Could not save project (storage error)');
+      });
+    }
+
+    function loadSavedThreads() {
+      try {
+        const raw = localStorage.getItem(THREADS_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveThreads() {
+      try {
+        localStorage.setItem(THREADS_STORAGE_KEY, JSON.stringify(state.threads));
+      } catch (_) {}
+    }
+
+    function loadSavedGuestbook() {
+      try {
+        const raw = localStorage.getItem(GUESTBOOK_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveGuestbook() {
+      try {
+        localStorage.setItem(GUESTBOOK_STORAGE_KEY, JSON.stringify(state.guestbook));
+      } catch (_) {}
+    }
+
+    const state = {
+      activeTab: 'home',
+      projectFilter: 'All',
+      forumCategory: 'All',
+      projects: [],
+      threads: loadSavedThreads(),
+      socials: [
+        {
+          platform: 'YouTube',
+          handle: '@MR_LEGO579',
+          url: 'https://www.youtube.com/@MR_LEGO579',
+          note: 'Videos, builds, and project showcases.',
+          accent: 'from-rose-500 to-red-600'
+        },
+        {
+          platform: 'Reddit',
+          handle: 'u/Mre_enjoyer',
+          url: 'https://www.reddit.com/user/Mre_enjoyer/',
+          note: 'Posts, discussions, and community feedback.',
+          accent: 'from-orange-400 to-red-500'
+        }
+      ],
+      guestbook: loadSavedGuestbook()
+    };
+
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+    window.showToast = showToast;
+
+    // ---------- Clock & Seasonal Time Tracker ----------
+    const snowLayer = document.getElementById('snow-layer');
+    const seasonStatus = document.getElementById('season-status');
+    const seasonToggleBtn = document.getElementById('season-toggle-btn');
+    let seasonOverride = 'auto'; // 'auto' | 'default' | 'halloween' | 'christmas'
+
+    function buildSnowflakes() {
+      if (snowLayer.childElementCount > 0) return;
+      const glyphs = ['❄', '❅', '•'];
+      for (let i = 0; i < 34; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${10 + Math.random() * 14}px`;
+        flake.style.animationDuration = `${7 + Math.random() * 10}s`;
+        flake.style.animationDelay = `-${Math.random() * 16}s`;
+        snowLayer.appendChild(flake);
+      }
+    }
+
+    function detectSeasonByDate(date) {
+      const month = date.getMonth() + 1; // 1–12
+      const day = date.getDate();
+      // Halloween window: Oct 24 – Nov 1
+      if ((month === 10 && day >= 24) || (month === 11 && day === 1)) {
+        return 'halloween';
+      }
+      // Christmas window: Dec 18 – Dec 31
+      if (month === 12 && day >= 18 && day <= 31) {
+        return 'christmas';
+      }
+      return 'default';
+    }
+
+    function applySeasonalTheme(date = new Date()) {
+      const active = seasonOverride === 'auto' ? detectSeasonByDate(date) : seasonOverride;
+      document.body.classList.toggle('theme-halloween', active === 'halloween');
+      document.body.classList.toggle('theme-christmas', active === 'christmas');
+
+      if (active === 'christmas') {
+        buildSnowflakes();
+        snowLayer.classList.remove('hidden');
+        seasonStatus.textContent = '🎄 Christmas';
+      } else if (active === 'halloween') {
+        snowLayer.classList.add('hidden');
+        seasonStatus.textContent = '🎃 Halloween';
+      } else {
+        snowLayer.classList.add('hidden');
+        seasonStatus.textContent = 'AeroOS • Ready';
+      }
+
+      const modeLabel = {
+        auto: 'Auto (Date)',
+        default: 'Aero Default',
+        halloween: 'Halloween',
+        christmas: 'Christmas'
+      }[seasonOverride];
+      if (seasonToggleBtn) seasonToggleBtn.textContent = `Theme: ${modeLabel}`;
+    }
+
+    if (seasonToggleBtn) {
+      const cycle = ['auto', 'halloween', 'christmas', 'default'];
+      seasonToggleBtn.addEventListener('click', () => {
+        const nextIdx = (cycle.indexOf(seasonOverride) + 1) % cycle.length;
+        seasonOverride = cycle[nextIdx];
+        applySeasonalTheme();
+      });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock-readout').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      applySeasonalTheme(now);
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // ---------- Sidebar & Tab Switching ----------
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('mobile-backdrop');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const tabOrder = ['home', 'projects', 'forums', 'socials'];
+
+    function setMobileDrawer(open) {
+      sidebar.classList.toggle('is-open', open);
+      backdrop.classList.toggle('hidden', !open);
+      if (mobileMenuBtn) {
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = sidebar.classList.contains('is-open');
+      setMobileDrawer(!isOpen);
+    });
+    backdrop.addEventListener('click', () => setMobileDrawer(false));
+
+    function switchTab(tabName) {
+      if (!tabOrder.includes(tabName)) return;
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.setAttribute('aria-selected', String(active));
+        btn.classList.toggle('nav-pill-active', active);
+        btn.classList.toggle('text-sky-950', !active);
+        btn.classList.toggle('bg-white/40', !active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-white/60', !active);
+        btn.classList.toggle('hover:bg-white/75', !active);
+      });
+      setMobileDrawer(false);
+    }
+
+    const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+    navButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = navButtons[(idx + 1) % navButtons.length];
+          next.focus();
+          switchTab(next.dataset.tab);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = navButtons[(idx - 1 + navButtons.length) % navButtons.length];
+          prev.focus();
+          switchTab(prev.dataset.tab);
+        } else if (e.key === 'Escape') {
+          setMobileDrawer(false);
+        }
+      });
+    });
+
+    // ---------- Projects Rendering & Modal ----------
+    const projectsGrid = document.getElementById('projects-grid');
+    const projectModal = document.getElementById('project-modal');
+    const createProjectModal = document.getElementById('create-project-modal');
+    const passcodeGateForm = document.getElementById('passcode-gate-form');
+    const createProjectForm = document.getElementById('create-project-form');
+
+    function openCreateProjectModal() {
+      passcodeGateForm.reset();
+      document.getElementById('gate-proj-code-error').classList.add('hidden');
+      passcodeGateForm.classList.remove('hidden');
+      createProjectForm.classList.add('hidden');
+      createProjectModal.classList.remove('hidden');
+      createProjectModal.classList.add('flex');
+      document.getElementById('gate-proj-code').focus();
+    }
+
+    function closeCreateProjectModal() {
+      createProjectModal.classList.add('hidden');
+      createProjectModal.classList.remove('flex');
+      passcodeGateForm.reset();
+      document.getElementById('gate-proj-code-error').classList.add('hidden');
+    }
+
+    document.getElementById('open-create-project-btn').addEventListener('click', openCreateProjectModal);
+    document.getElementById('close-gate-modal-btn').addEventListener('click', closeCreateProjectModal);
+    document.getElementById('cancel-gate-modal-btn').addEventListener('click', closeCreateProjectModal);
+    document.getElementById('close-create-modal-btn').addEventListener('click', closeCreateProjectModal);
+    document.getElementById('cancel-create-modal-btn').addEventListener('click', closeCreateProjectModal);
+    createProjectModal.addEventListener('click', (e) => {
+      if (e.target === createProjectModal) closeCreateProjectModal();
+    });
+
+    passcodeGateForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const codeInput = document.getElementById('gate-proj-code');
+      const codeError = document.getElementById('gate-proj-code-error');
+      if (codeInput.value.trim().toLowerCase() !== 'b455') {
+        codeError.classList.remove('hidden');
+        codeInput.focus();
+        codeInput.select();
+        return;
+      }
+      codeError.classList.add('hidden');
+      passcodeGateForm.classList.add('hidden');
+      createProjectForm.classList.remove('hidden');
+      document.getElementById('new-proj-title').focus();
+    });
+
+    const projectGradients = [
+      'from-sky-400 via-cyan-300 to-lime-300',
+      'from-emerald-400 via-teal-300 to-sky-500',
+      'from-blue-500 via-sky-300 to-emerald-200',
+      'from-lime-400 via-emerald-300 to-cyan-400',
+      'from-cyan-400 via-sky-400 to-indigo-300'
+    ];
+
+    const newProjFileInput = document.getElementById('new-proj-file');
+    const newProjFileInfo = document.getElementById('new-proj-file-info');
+
+    newProjFileInput.addEventListener('change', () => {
+      const file = newProjFileInput.files && newProjFileInput.files[0];
+      if (file) {
+        const sizeKB = (file.size / 1024).toFixed(1);
+        newProjFileInfo.textContent = `Selected: ${file.name} (${sizeKB} KB)`;
+        newProjFileInfo.classList.remove('hidden');
+      } else {
+        newProjFileInfo.textContent = '';
+        newProjFileInfo.classList.add('hidden');
+      }
+    });
+
+    createProjectForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('new-proj-title').value.trim();
+      const category = document.getElementById('new-proj-category').value;
+      const badge = document.getElementById('new-proj-badge').value.trim() || 'New';
+      const desc = document.getElementById('new-proj-desc').value.trim();
+      const file = newProjFileInput.files && newProjFileInput.files[0];
+      if (!title || !desc) return;
+
+      const addProjectRecord = (fileData, fileName) => {
+        const gradient = projectGradients[state.projects.length % projectGradients.length];
+        const newProject = {
+          id: Date.now(),
+          title,
+          category,
+          progress: 100,
+          badge,
+          gradient,
+          desc,
+          fileData: fileData || '',
+          fileName: fileName || ''
+        };
+        state.projects.unshift(newProject);
+        saveProjects();
+        if (window.cloudSaveDoc) window.cloudSaveDoc('projects', newProject);
+        createProjectForm.reset();
+        newProjFileInfo.textContent = '';
+        newProjFileInfo.classList.add('hidden');
+        closeCreateProjectModal();
+        renderProjects();
+        showToast(`Added "${title}" to Projects`);
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => addProjectRecord(reader.result, file.name);
+        reader.onerror = () => {
+          showToast('Could not read file, saved without attachment');
+          addProjectRecord('', '');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        addProjectRecord('', '');
+      }
+    });
+
+    function renderProjects() {
+      const filtered = state.projectFilter === 'All'
+        ? state.projects
+        : state.projects.filter((p) => p.category === state.projectFilter);
+
+      document.getElementById('project-count-badge').textContent = state.projects.length;
+      const statProjects = document.getElementById('stat-projects');
+      if (statProjects) statProjects.textContent = state.projects.length;
+
+      if (filtered.length === 0) {
+        const isCompletelyEmpty = state.projects.length === 0;
+        projectsGrid.innerHTML = `
+          <div class="col-span-full aero-glass rounded-[28px] p-10 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl gloss-aqua flex items-center justify-center text-2xl font-bold">+</div>
+            <div class="space-y-1">
+              <h3 class="text-xl font-extrabold text-sky-950">${isCompletelyEmpty ? 'No projects yet' : 'No projects in this category'}</h3>
+              <p class="text-sm text-sky-800/80">${isCompletelyEmpty ? 'Click below to add your first project to the gallery.' : 'Try another filter or create a new project.'}</p>
+            </div>
+            <button id="empty-create-project-btn" type="button" class="gloss-lime px-5 py-2.5 rounded-2xl text-sm font-bold inline-flex items-center gap-1.5">
+              <span>+</span>
+              <span>Create New</span>
+            </button>
+          </div>
+        `;
+        const emptyBtn = document.getElementById('empty-create-project-btn');
+        if (emptyBtn) emptyBtn.addEventListener('click', openCreateProjectModal);
+        return;
+      }
+
+      projectsGrid.innerHTML = filtered.map((p) => `
+        <article data-project-id="${p.id}" class="project-card aero-glass rounded-[26px] p-5 flex flex-col justify-between gap-4 cursor-pointer hover:-translate-y-0.5 transition-transform">
+          <div class="space-y-3">
+            <div class="h-32 rounded-2xl bg-gradient-to-br ${p.gradient} border border-white/85 relative overflow-hidden p-3.5 flex items-start justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/85 text-sky-950 shadow-sm">${p.category}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-950/65 text-white">${p.badge}</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-sky-950">${p.title}</h3>
+              <p class="text-xs text-sky-900/75 mt-1 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold text-sky-900">
+              <span>Progress</span>
+              <span>${p.progress}%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-sky-950/10 overflow-hidden p-0.5">
+              <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-lime-400" style="width:${p.progress}%"></div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const proj = state.projects.find((item) => item.id === Number(card.dataset.projectId));
+          if (!proj) return;
+          document.getElementById('modal-badge').textContent = `${proj.category} • ${proj.badge}`;
+          document.getElementById('modal-title').textContent = proj.title;
+          document.getElementById('modal-banner').className = `h-36 rounded-2xl border border-white/80 shadow-inner bg-gradient-to-br ${proj.gradient}`;
+          document.getElementById('modal-desc').textContent = proj.desc;
+          document.getElementById('modal-progress-label').textContent = `${proj.progress}%`;
+          document.getElementById('modal-progress-bar').style.width = `${proj.progress}%`;
+          const linkBtn = document.getElementById('modal-link-btn');
+          if (proj.fileData) {
+            linkBtn.href = proj.fileData;
+            linkBtn.setAttribute('download', proj.fileName || 'project-file');
+            linkBtn.textContent = proj.fileName ? `Download ${proj.fileName}` : 'Download File';
+            linkBtn.classList.remove('hidden');
+          } else if (proj.url) {
+            linkBtn.href = proj.url;
+            linkBtn.removeAttribute('download');
+            linkBtn.textContent = 'Download / Link';
+            linkBtn.classList.remove('hidden');
+          } else {
+            linkBtn.href = '#';
+            linkBtn.removeAttribute('download');
+            linkBtn.classList.add('hidden');
+          }
+          projectModal.classList.remove('hidden');
+          projectModal.classList.add('flex');
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.projectFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const active = b.dataset.filter === state.projectFilter;
+          b.className = active
+            ? 'filter-btn gloss-aqua px-3.5 py-1.5 rounded-full text-xs font-bold'
+            : 'filter-btn bg-white/70 border border-white text-sky-900 px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-white';
+        });
+        renderProjects();
+      });
+    });
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    }
+    document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    // ---------- Forums Rendering & Composer ----------
+    const forumCategories = ['All', 'Design', 'Shaders', 'Audio', 'Showcase'];
+    const expandedThreads = new Set([1]);
+
+    function renderForumPills() {
+      const wrap = document.getElementById('forum-category-pills');
+      wrap.innerHTML = forumCategories.map((cat) => {
+        const active = state.forumCategory === cat;
+        return `<button data-fcat="${cat}" type="button" class="fcat-btn ${active ? 'gloss-lime' : 'bg-white/70 border border-white text-sky-900 hover:bg-white'} px-3.5 py-1.5 rounded-full text-xs font-bold">${cat}</button>`;
+      }).join('');
+
+      wrap.querySelectorAll('.fcat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.forumCategory = btn.dataset.fcat;
+          renderForumPills();
+          renderForums();
+        });
+      });
+    }
+
+    function renderForums() {
+      const list = document.getElementById('forums-list');
+      const threads = state.forumCategory === 'All'
+        ? state.threads
+        : state.threads.filter((t) => t.category === state.forumCategory);
+
+      document.getElementById('forum-count-badge').textContent = state.threads.length;
+      document.getElementById('stat-threads').textContent = state.threads.length;
+
+      if (threads.length === 0) {
+        const isEmpty = state.threads.length === 0;
+        list.innerHTML = `
+          <div class="aero-glass rounded-[28px] p-8 text-center space-y-2">
+            <h3 class="text-lg font-extrabold text-sky-950">${isEmpty ? 'No forum posts yet' : 'No posts in this category'}</h3>
+            <p class="text-sm text-sky-800/80">${isEmpty ? 'Click "+ New Post" above to start the first thread.' : 'Try another category or create a new post.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = threads.map((t) => {
+        const isOpen = expandedThreads.has(t.id);
+        return `
+          <article class="aero-glass rounded-[26px] p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/85 text-sky-900 border border-white">${t.category}</span>
+                  <span class="text-xs font-semibold text-sky-800/75">${t.author} • ${t.time}</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-sky-950">${t.title}</h3>
+              </div>
+              <button data-upvote="${t.id}" type="button" class="upvote-btn ${t.upvoted ? 'gloss-lime' : 'bg-white/75 border border-white text-sky-900 hover:bg-white'} px-3.5 py-1.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5">
+                <span>▲</span>
+                <span>${t.votes}</span>
+              </button>
+            </div>
+            <p class="text-sm text-sky-900/85 leading-relaxed">${t.body}</p>
+            <div class="flex items-center justify-between pt-1">
+              <button data-drawer="${t.id}" type="button" class="reply-toggle-btn text-xs font-extrabold text-sky-800 hover:underline">
+                ${isOpen ? 'Hide replies' : 'Expand replies'} (${(t.replies || []).length})
+              </button>
+            </div>
+            <div class="${isOpen ? 'block' : 'hidden'} pt-3 border-t border-white/65 space-y-2.5">
+              ${(t.replies || []).map((r) => `
+                <div class="rounded-2xl bg-white/60 border border-white/80 px-3.5 py-2.5 text-xs">
+                  <span class="font-extrabold text-sky-950">${r.author}:</span>
+                  <span class="text-sky-900/85 ml-1">${r.text}</span>
+                </div>
+              `).join('')}
+              <form data-reply-form="${t.id}" class="flex gap-2 pt-1">
+                <input type="text" required placeholder="Write a quick reply..." class="flex-1 rounded-xl bg-white/85 border border-white px-3 py-2 text-xs text-sky-950 placeholder:text-sky-700/50 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                <button type="submit" class="gloss-aqua px-3.5 py-2 rounded-xl text-xs font-bold">Reply</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.upvote-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const thread = state.threads.find((x) => x.id === Number(btn.dataset.upvote));
+          if (!thread) return;
+          thread.upvoted = !thread.upvoted;
+          thread.votes += thread.upvoted ? 1 : -1;
+          saveThreads();
+          if (window.cloudSaveDoc) window.cloudSaveDoc('threads', thread);
+          renderForums();
+        });
+      });
+
+      list.querySelectorAll('.reply-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.drawer);
+          if (expandedThreads.has(id)) expandedThreads.delete(id);
+          else expandedThreads.add(id);
+          renderForums();
+        });
+      });
+
+      list.querySelectorAll('form[data-reply-form]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = Number(form.dataset.replyForm);
+          const input = form.querySelector('input');
+          const thread = state.threads.find((x) => x.id === id);
+          if (!thread || !input.value.trim()) return;
+          if (!thread.replies) thread.replies = [];
+          thread.replies.push({ author: 'You', text: input.value.trim() });
+          expandedThreads.add(id);
+          saveThreads();
+          if (window.cloudSaveDoc) window.cloudSaveDoc('threads', thread);
+          renderForums();
+          showToast('Reply posted to thread');
+        });
+      });
+    }
+
+    const composer = document.getElementById('forum-composer');
+    document.getElementById('toggle-composer-btn').addEventListener('click', () => composer.classList.toggle('hidden'));
+    document.getElementById('close-composer-btn').addEventListener('click', () => composer.classList.add('hidden'));
+
+    composer.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('post-title').value.trim();
+      const author = document.getElementById('post-author').value.trim() || 'Anonymous';
+      const category = document.getElementById('post-category').value;
+      const body = document.getElementById('post-body').value.trim();
+      if (!title || !body) return;
+      const newThread = {
+        id: Date.now(),
+        title,
+        category,
+        author,
+        time: 'Just now',
+        votes: 1,
+        upvoted: true,
+        body,
+        replies: []
+      };
+      state.threads.unshift(newThread);
+      expandedThreads.add(newThread.id);
+      saveThreads();
+      if (window.cloudSaveDoc) window.cloudSaveDoc('threads', newThread);
+      composer.reset();
+      composer.classList.add('hidden');
+      renderForums();
+      showToast('New forum thread published');
+    });
+
+    // ---------- Socials & Guestbook ----------
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderSocials() {
+      const grid = document.getElementById('socials-grid');
+      grid.innerHTML = state.socials.map((s) => `
+        <div class="aero-glass rounded-[26px] p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${s.accent} border border-white/85 flex items-center justify-center text-white font-extrabold text-sm shadow">
+              ${s.platform.slice(0, 2).toUpperCase()}
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sky-950">${s.platform}</h3>
+              <p class="text-xs font-bold text-sky-700">${s.handle}</p>
+              <p class="text-xs text-sky-900/75 mt-1">${s.note}</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="gloss-lime flex-1 py-2 rounded-2xl text-xs font-bold text-center">
+              Visit ${s.platform}
+            </a>
+            <button data-copy="${s.handle}" type="button" class="copy-handle-btn gloss-aqua flex-1 py-2 rounded-2xl text-xs font-bold">
+              Copy Handle
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.copy-handle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const handle = btn.dataset.copy;
+          copyTextFallback(handle);
+          showToast(`Copied ${handle}`);
+        });
+      });
+    }
+
+    function renderGuestbook() {
+      const list = document.getElementById('guestbook-list');
+      list.innerHTML = state.guestbook.map((g) => `
+        <div class="rounded-2xl bg-white/65 border border-white px-4 py-3">
+          <div class="text-xs font-extrabold text-sky-950">${g.name}</div>
+          <div class="text-xs text-sky-900/80 mt-0.5">${g.note}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('guestbook-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('guest-name');
+      const noteInput = document.getElementById('guest-note');
+      if (!nameInput.value.trim() || !noteInput.value.trim()) return;
+      const entry = { id: Date.now(), name: nameInput.value.trim(), note: noteInput.value.trim() };
+      state.guestbook.unshift(entry);
+      saveGuestbook();
+      if (window.cloudSaveDoc) window.cloudSaveDoc('guestbook', entry);
+      nameInput.value = '';
+      noteInput.value = '';
+      renderGuestbook();
+      showToast('Signed the Aero guestbook');
+    });
+
+    // ---------- Cloud Sync Hooks ----------
+    window.onCloudProjects = (items) => {
+      if (items.length > 0) {
+        state.projects = items;
+        saveProjects();
+        renderProjects();
+      }
+    };
+    window.onCloudThreads = (items) => {
+      if (items.length > 0) {
+        state.threads = items;
+        saveThreads();
+        renderForums();
+      }
+    };
+    window.onCloudGuestbook = (items) => {
+      if (items.length > 0) {
+        state.guestbook = items;
+        saveGuestbook();
+        renderGuestbook();
+      }
+    };
+
+    // ---------- Initial Render ----------
+    renderProjects();
+    renderForumPills();
+    renderForums();
+    renderSocials();
+    renderGuestbook();
+    loadSavedProjects().then((saved) => {
+      if (saved.length > 0) {
+        state.projects = saved;
+        renderProjects();
+      }
+    });
+  </script>
+</body>
+</html>
